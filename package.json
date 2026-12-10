@@ -1,0 +1,12 @@
+{
+  "name": "cool-shade-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cool Shade Restaurant & Catering website: static front end + Vercel serverless API (Stripe, Resend).",
+  "scripts": {
+    "dev": "vercel dev",
+    "check": "node --check js/app.js && node -e \"require('./api/_lib/shared').siteData()\" && echo OK"
+  },
+  "dependencies": { "stripe": "^17.0.0" },
+  "engines": { "node": ">=18" }
+}

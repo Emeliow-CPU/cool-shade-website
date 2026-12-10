@@ -1,0 +1,2 @@
+{ "name": "Cool Shade Restaurant & Catering", "short_name": "Cool Shade", "start_url": "/", "display": "standalone",
+  "background_color": "#ffffff", "theme_color": "#0a2747", "icons": [{ "src": "images/logo-192.png", "sizes": "192x192", "type": "image/png" }] }
