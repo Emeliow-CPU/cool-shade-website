@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="images/hero.webp" imagesrcset="images/hero-sm.webp 900w, images/hero.webp 1600w" imagesizes="100vw">
+<link rel="preload" as="image" href="images/hs-feast.webp" imagesrcset="images/hs-feast-sm.webp 1200w, images/hs-feast.webp 2400w" imagesizes="100vw" fetchpriority="high">
 <link rel="stylesheet" href="css/styles.css">
 <script type="application/ld+json">
 {
@@ -80,7 +80,18 @@
 <!-- ═════════════ HOME ═════════════ -->
 <section class="view" data-view="home" data-title="Cool Shade Restaurant & Catering | Jamaican Food in Boston">
   <div class="hero">
-    <img class="hero-img" src="images/hero.webp" srcset="images/hero-sm.webp 900w, images/hero.webp 1600w" sizes="100vw" alt="A table of jerk chicken, curry goat, oxtail, rice and peas, plantains and sorrel" fetchpriority="high">
+    <div class="hero-slides" id="heroSlides" aria-roledescription="carousel" aria-label="Cool Shade food photos">
+      <figure class="hs on" data-cap="Hot · The full Cool Shade spread" aria-roledescription="slide" aria-label="1 of 5"><img src="images/hs-feast.webp" srcset="images/hs-feast-sm.webp 1200w, images/hs-feast.webp 2400w" sizes="100vw" alt="A table of jerk chicken, oxtail, curry goat, rice and peas, plantains and sorrel" fetchpriority="high"></figure>
+      <figure class="hs" data-cap="Hot · Jerk, straight off the drum" aria-roledescription="slide" aria-label="2 of 5" aria-hidden="true"><img data-src="images/hs-grill.webp" data-srcset="images/hs-grill-sm.webp 1200w, images/hs-grill.webp 2400w" sizes="100vw" alt="Jerk chicken over a smoking charcoal drum grill"></figure>
+      <figure class="hs" data-cap="Hot · Oxtail, braised low and slow" aria-roledescription="slide" aria-label="3 of 5" aria-hidden="true"><img data-src="images/hs-oxtail.webp" data-srcset="images/hs-oxtail-sm.webp 1200w, images/hs-oxtail.webp 2400w" sizes="100vw" alt="Oxtail stew with butter beans in a cast iron pot"></figure>
+      <figure class="hs" data-cap="Hot · Catering for 10 to 300" aria-roledescription="slide" aria-label="4 of 5" aria-hidden="true"><img data-src="images/hs-catering.webp" data-srcset="images/hs-catering-sm.webp 1200w, images/hs-catering.webp 2400w" sizes="100vw" alt="A catering buffet of Jamaican dishes at a celebration"></figure>
+      <figure class="hs" data-cap="Fresh · Supper Club, delivered weekly" aria-roledescription="slide" aria-label="5 of 5" aria-hidden="true"><img data-src="images/hs-family.webp" data-srcset="images/hs-family-sm.webp 1200w, images/hs-family.webp 2400w" sizes="100vw" alt="A family sharing Jamaican dinner at home"></figure>
+    </div>
+    <div class="hs-ui" aria-label="Slideshow controls">
+      <span class="hs-cap" id="hsCap" aria-live="polite">Hot · The full Cool Shade spread</span>
+      <div class="hs-dots" id="hsDots"><button type="button" aria-label="Show photo 1" aria-current="true"><i></i></button><button type="button" aria-label="Show photo 2"><i></i></button><button type="button" aria-label="Show photo 3"><i></i></button><button type="button" aria-label="Show photo 4"><i></i></button><button type="button" aria-label="Show photo 5"><i></i></button></div>
+      <button type="button" class="hs-pause" id="hsPause" aria-label="Pause slideshow"><span></span></button>
+    </div>
     <div class="hero-shade"></div>
     <div class="hero-in">
       <p class="eyebrow"><span data-open-badge></span> 388 Blue Hill Ave, Boston</p>

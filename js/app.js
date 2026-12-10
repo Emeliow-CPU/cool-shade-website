@@ -541,8 +541,44 @@ function bindChrome() {
   addEventListener("hashchange", route);
 }
 
+
+/* ── Home hero slideshow ── */
+function heroSlides() {
+  const hero = $(".hero"), wrap = $("#heroSlides"); if (!wrap) return;
+  const slides = $$(".hs", wrap), dots = $$("#hsDots button"), cap = $("#hsCap"), pauseBtn = $("#hsPause");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches, DUR = 6500;
+  let i = 0, timer = 0, userPaused = reduce, visible = true;
+  const load = s => { const m = $("img", s); if (m && m.dataset.src) { m.srcset = m.dataset.srcset; m.src = m.dataset.src; m.removeAttribute("data-src"); } };
+  const preloadRest = () => slides.forEach(load);
+  if (document.readyState === "complete") setTimeout(preloadRest, 600); else addEventListener("load", () => setTimeout(preloadRest, 600));
+  const sync = () => {
+    const play = !userPaused && visible && !document.hidden && !$('.view[data-view="home"]').hidden;
+    hero.classList.toggle("playing", play); hero.style.setProperty("--hsd", DUR + "ms");
+    clearTimeout(timer); if (play) timer = setTimeout(() => show((i + 1) % slides.length), DUR);
+  };
+  const show = n => {
+    if (n === i) return; load(slides[n]);
+    slides.forEach(s => s.classList.remove("off"));
+    slides[i].classList.replace("on", "off"); slides[i].setAttribute("aria-hidden", "true");
+    i = n; slides[i].classList.add("on"); slides[i].removeAttribute("aria-hidden");
+    dots.forEach((d, j) => j === i ? d.setAttribute("aria-current", "true") : d.removeAttribute("aria-current"));
+    cap.textContent = slides[i].dataset.cap;
+    hero.classList.remove("playing"); void hero.offsetWidth; sync();
+  };
+  dots.forEach((d, j) => d.onclick = () => show(j));
+  const label = () => { pauseBtn.setAttribute("aria-pressed", userPaused); pauseBtn.setAttribute("aria-label", userPaused ? "Play slideshow" : "Pause slideshow"); };
+  label();
+  pauseBtn.onclick = () => { userPaused = !userPaused; label(); sync(); };
+  let x0 = null;
+  hero.addEventListener("touchstart", e => x0 = e.touches[0].clientX, { passive: true });
+  hero.addEventListener("touchend", e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 50) show((i + (dx < 0 ? 1 : slides.length - 1)) % slides.length); }, { passive: true });
+  new IntersectionObserver(es => { visible = es[0].isIntersecting; sync(); }, { threshold: 0.15 }).observe(hero);
+  document.addEventListener("visibilitychange", sync); addEventListener("hashchange", () => setTimeout(sync, 50));
+  sync();
+}
+
 /* ── Boot ── */
 renderLinks(); renderHours(); renderOpen(); setInterval(renderOpen, 60000);
 renderHome(); renderMenu(); bindMenu(); renderCatering(); renderFoods(); renderWeekly(); renderAbout();
-bindForms(); bindCart(); bindChrome(); saveCart(); route();
+bindForms(); bindCart(); bindChrome(); saveCart(); route(); heroSlides();
 }

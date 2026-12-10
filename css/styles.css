@@ -565,3 +565,31 @@ input[type=range]{width:100%;accent-color:var(--ocean);height:32px}
 .reach::before{width:36px;height:8px;border:0;border-radius:4px;box-shadow:none!important;background:linear-gradient(90deg,var(--c) 0 10px,transparent 10px 13px,var(--line) 13px 23px,transparent 23px 26px,var(--line) 26px 36px)}
 .way.fresh .reach::before{background:linear-gradient(90deg,var(--c) 0 10px,transparent 10px 13px,var(--c) 13px 23px,transparent 23px 26px,var(--line) 26px 36px)}
 .way.frozen .reach::before{background:linear-gradient(90deg,var(--c) 0 10px,transparent 10px 13px,var(--c) 13px 23px,transparent 23px 26px,var(--c) 26px 36px)}
+
+/* Hero slideshow: crossfade + slow Ken Burns */
+.hero-slides{position:absolute;inset:0;z-index:-2;background:var(--navy);overflow:hidden}
+.hs{position:absolute;inset:0;margin:0;opacity:0;transition:opacity 1.4s ease}
+.hs.on{opacity:1;z-index:1}
+.hs.off{opacity:0;z-index:2;transition:opacity 1.4s ease}
+.hs img{width:100%;height:100%;object-fit:cover;transform-origin:var(--o,60% 50%);will-change:transform}
+.hs.on img,.hs.off img{animation:kb 9s linear both}
+.hs:nth-child(2){--o:70% 40%;--tx:-2%;--ty:1%}
+.hs:nth-child(3){--o:75% 55%;--tx:1.5%;--ty:-1%}
+.hs:nth-child(4){--o:55% 45%;--tx:-1.5%;--ty:-1%}
+.hs:nth-child(5){--o:65% 50%;--tx:2%;--ty:.5%}
+@keyframes kb{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.12) translate(var(--tx,-1.5%),var(--ty,0))}}
+.hs-ui{position:absolute;right:max(4vw,18px);top:clamp(20px,3.5vh,36px);z-index:2;display:flex;align-items:center;gap:14px;color:#fff;padding:6px 6px 6px 16px;border-radius:999px;background:rgba(6,24,44,.45);backdrop-filter:blur(6px)}
+.hs-cap{font-size:.85rem;letter-spacing:.02em;opacity:.9;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.hs-dots{display:flex;gap:6px}
+.hs-dots button{width:34px;height:24px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.hs-dots i{display:block;width:100%;height:3px;border-radius:3px;background:rgba(255,255,255,.35);overflow:hidden;position:relative}
+.hs-dots i::after{content:"";position:absolute;inset:0;background:var(--gold);transform:scaleX(0);transform-origin:left}
+.hs-dots [aria-current] i::after{transform:scaleX(1)}
+.hero.playing .hs-dots [aria-current] i::after{animation:hsbar var(--hsd,6.5s) linear both}
+@keyframes hsbar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.hs-pause{width:32px;height:32px;border-radius:50%;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.08);cursor:pointer;display:grid;place-items:center;backdrop-filter:blur(4px)}
+.hs-pause span{width:10px;height:12px;border-left:3px solid #fff;border-right:3px solid #fff}
+.hs-pause[aria-pressed="true"] span{width:0;height:0;border:0;border-left:11px solid #fff;border-top:7px solid transparent;border-bottom:7px solid transparent;margin-left:3px}
+.hero:not(.playing) .hs img{animation-play-state:paused}
+@media (max-width:760px){.hs-ui{left:max(4vw,18px);right:auto;top:96px;padding-left:10px}.hs-cap{display:none}.hs img{object-position:68% 50%}}
+@media (prefers-reduced-motion:reduce){.hs,.hs.off{transition:opacity .01s}.hs img{animation:none!important;transform:none}.hero.playing .hs-dots [aria-current] i::after{animation:none}}
