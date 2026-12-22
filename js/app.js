@@ -111,6 +111,32 @@ function renderHome() {
   $("#reviews").addEventListener("keydown", e => { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); $(`[data-car="${e.key === "ArrowRight" ? 1 : -1}"]`).click(); } });
 }
 
+/* ── App home ── */
+const IS_APP = document.documentElement.classList.contains("is-app");
+function renderApp() {
+  if (IS_APP) $(".mbar-lbl").textContent = "Cart"; // "Order now" is the big button on the app home
+  $$("[data-app-link]").forEach(a => {
+    const url = S.app[a.dataset.appLink]; a.href = url;
+    if (/^https?:/.test(url)) { a.target = "_blank"; a.rel = "noopener"; }
+    a.addEventListener("click", () => track("app_button", { button: a.dataset.appLink }));
+  });
+  $("#appFavs").innerHTML = D.menu.filter(i => i.img && (i.signature || i.cat === "mains")).slice(0, 8).map(i => `
+    <button class="app-fav" data-add="${esc(i.id)}"><img src="images/${esc(i.img)}" alt="" loading="lazy" width="150" height="150"><b>${esc(i.name)}</b><span class="price">${money(i.price)}</span></button>`).join("");
+  $("#appSpecials").innerHTML = D.specials.map(s => `<div><b>${esc(s.title)}</b><span>${esc(s.text)}</span></div>`).join("");
+  renderTruck();
+}
+function renderTruck() {
+  const n = nyNow(), today = `${n.y}-${String(n.m).padStart(2, "0")}-${String(n.d).padStart(2, "0")}`;
+  const stops = (D.truckStops || []).filter(s => s.date > today || (s.date === today && toMin(s.to) > n.mins)).sort((a, b) => (a.date + a.from).localeCompare(b.date + b.from)).slice(0, 4);
+  $("#truckStops").innerHTML = stops.length
+    ? `<ul class="stops">${stops.map(s => {
+        const here = s.date === today && n.mins >= toMin(s.from);
+        const day = s.date === today ? "Today" : new Date(s.date + "T12:00:00Z").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", timeZone: "UTC" });
+        return `<li><b>${here ? "Serving now" : day}, ${fmtT(toMin(s.from))} to ${fmtT(toMin(s.to))}</b><span>${esc(s.place)}</span><a class="link" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.address || s.place + ", Boston, MA")}" target="_blank" rel="noopener">Map →</a></li>`; }).join("")}</ul>`
+    : `<p>No stops posted right now. Follow us on Instagram for the next one, or bring the truck to your event.</p>
+       <div class="app-btns"><a class="btn ghost sm" href="${esc(S.socials.instagram)}" target="_blank" rel="noopener">Instagram</a><a class="btn ghost sm" href="#catering">Book the truck</a></div>`;
+}
+
 /* ── Menu ── */
 const filters = new Set(); let query = "";
 function itemMatches(i) {
@@ -302,6 +328,7 @@ async function checkout() {
     if (j && j.error && r.status !== 404 && r.status !== 501) throw new Error(j.error);
     throw new Error("demo");
   } catch (err) {
+    if (!navigator.onLine) { msg.className = "form-msg err"; msg.textContent = "You're offline. Your order is saved. Try again when you have a signal."; btn.disabled = false; btn.textContent = "Try again"; return; }
     if (err.message !== "demo" && !/JSON|fetch|Load failed|NetworkError/i.test(err.message)) {
       msg.className = "form-msg err"; msg.textContent = err.message; btn.disabled = false; btn.textContent = "Try again"; return;
     }
@@ -505,6 +532,7 @@ function bindForms() {
       else if (r.status === 404 || r.status === 501 || r.status === 405) throw new Error("demo");
       else { msg.className = "form-msg err"; msg.textContent = j.error || "Something went wrong. Please call us at " + S.phone + "."; }
     } catch {
+      if (!navigator.onLine) { msg.className = "form-msg err"; msg.textContent = "You're offline, so this wasn't sent. Please try again when you have a signal."; return; }
       msg.className = "form-msg demo";
       msg.textContent = `Preview mode: this form isn't connected to email yet, so nothing was sent.${type === "newsletter" ? " Your code would be " + S.newsletterCode + "." : " Please call " + S.phone + "."}`;
     } finally { btn.disabled = false; btn.textContent = label; }
@@ -516,10 +544,11 @@ const VIEWS = $$(".view").map(v => v.dataset.view);
 function route() {
   const h = decodeURIComponent(location.hash.slice(1));
   let view = VIEWS.includes(h) ? h : "home", target = null;
+  if (IS_APP && view === "home") view = "app"; // the installed app has its own home screen
   if (h && !VIEWS.includes(h)) { const el = document.getElementById(h); const v = el?.closest(".view"); if (v) { view = v.dataset.view; target = el; } }
   $$(".view").forEach(v => v.hidden = v.dataset.view !== view);
   const cur = $(`.view[data-view="${view}"]`); document.title = cur.dataset.title;
-  $$("#nav a").forEach(a => { if (a.getAttribute("href") === "#" + view) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+  $$("#nav a, .mbar a").forEach(a => { if (a.getAttribute("href") === "#" + (view === "app" ? "home" : view)) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
   $("#nav").classList.remove("open"); $("#burger").setAttribute("aria-expanded", "false");
   $$(".overlay:not([hidden])").forEach(o => { if (o.id === "cart" && location.hash === "#menu") closeOverlay(o); });
   if (target) setTimeout(() => target.scrollIntoView({ behavior: "smooth" }), 30); else window.scrollTo(0, 0);
@@ -578,7 +607,7 @@ function heroSlides() {
 }
 
 /* ── Boot ── */
-renderLinks(); renderHours(); renderOpen(); setInterval(renderOpen, 60000);
-renderHome(); renderMenu(); bindMenu(); renderCatering(); renderFoods(); renderWeekly(); renderAbout();
-bindForms(); bindCart(); bindChrome(); saveCart(); route(); heroSlides();
+renderLinks(); renderHours(); renderOpen(); setInterval(() => { renderOpen(); renderTruck(); }, 60000);
+renderHome(); renderApp(); renderMenu(); bindMenu(); renderCatering(); renderFoods(); renderWeekly(); renderAbout();
+bindForms(); bindCart(); bindChrome(); saveCart(); route(); if (!IS_APP) heroSlides();
 }

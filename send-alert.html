@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Send an alert | Cool Shade staff</title>
+<link rel="icon" href="/icons/icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/styles.css">
+<style>body{background:var(--sand);padding:24px 16px 48px}main{max-width:520px;margin:0 auto}h1{font-size:2rem}</style>
+</head>
+<body>
+<main>
+  <h1>Send an alert</h1>
+  <p class="muted">Goes to everyone who turned on this type of alert in the Cool Shade app. A sent alert can't be taken back.</p>
+  <form class="card form" id="f">
+    <div class="field"><label for="key">Staff password</label><input id="key" type="password" autocomplete="current-password" required></div>
+    <div class="field"><label for="topic">Type</label><select id="topic"><option value="menu">Weekly menu</option><option value="cutoff">Order cutoff</option><option value="truck">Food truck stop</option><option value="specials">Special</option></select></div>
+    <div class="field"><label for="title">Title</label><input id="title" maxlength="60" required></div>
+    <div class="field"><label for="body">Message</label><textarea id="body" rows="3" maxlength="180" required></textarea></div>
+    <div class="field"><label for="url">Tapping it opens</label><select id="url"><option value="/#home">App home</option><option value="/#menu">Menu</option><option value="/#supper-club">Supper Club</option><option value="/#truck">Food truck stops</option><option value="/#catering">Catering</option></select></div>
+    <button class="btn gold block" id="go">Check who gets this</button>
+    <p class="form-msg" id="msg" role="status"></p>
+  </form>
+</main>
+<script>
+const $ = id => document.getElementById(id), f = $("f"), go = $("go"), msg = $("msg");
+let ready = false;
+const say = (t, c) => { msg.className = "form-msg " + c; msg.textContent = t; };
+const reset = () => { ready = false; go.textContent = "Check who gets this"; };
+f.addEventListener("input", () => { reset(); say("", ""); });
+f.addEventListener("submit", async e => {
+  e.preventDefault(); go.disabled = true;
+  try {
+    const r = await fetch("/api/push-send", { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + $("key").value },
+      body: JSON.stringify({ topic: $("topic").value, title: $("title").value, body: $("body").value, url: $("url").value, dryRun: !ready }) });
+    const j = await r.json();
+    if (!r.ok) { reset(); say(j.error, "err"); }
+    else if (!ready) {
+      if (!j.count) say("Nobody has turned on this type of alert yet.", "err");
+      else { ready = true; go.textContent = `Send to ${j.count} ${j.count === 1 ? "phone" : "phones"} now`; say("Check the wording, then send.", "ok"); }
+    } else { reset(); $("title").value = $("body").value = ""; say(`Sent to ${j.sent}.` + (j.failed ? ` ${j.failed} didn't go through.` : ""), j.failed ? "err" : "ok"); }
+  } catch { say(ready ? "Lost the connection. The alert may have gone out, so check a phone before sending again." : "No connection. Try again.", "err"); reset(); }
+  go.disabled = false;
+});
+</script>
+</body>
+</html>

@@ -38,6 +38,13 @@ window.CS_DATA = {
     // Cool Shade's own DoorDash-powered ordering page works today, so it is the fallback
     // whenever on-site Stripe checkout isn't connected.
     orderOnline: "https://order.online/store/cool-shade-blue-hill-ave-25481511",
+    // THE THREE BIG APP BUTTONS. To switch to Clover or GoPrep later, paste the new link here.
+    // A full https:// link opens that page; a #link goes to a section of this site.
+    app: {
+      order: "https://order.online/store/cool-shade-blue-hill-ave-25481511", // → Clover ordering link when ready
+      supperClub: "#supper-club",                                            // → GoPrep link when ready
+      catering: "#catering"
+    },
     delivery: {
       doordash: "https://order.online/store/cool-shade-blue-hill-ave-25481511",
       grubhub: "https://www.grubhub.com/restaurant/cool-shade-388-blue-hill-avenue-boston/6364872"
@@ -74,6 +81,11 @@ window.CS_DATA = {
     { title: "Try the famous Loaded Patty", text: "Beef patty and coco bread stuffed with oxtail and mac & cheese. $15.50." },
     { title: "Now catering + food truck", text: "Bring the Cool Shade truck to your party, festival or office." }
   ],
+
+  // Food truck stops shown in the app. Past stops disappear by themselves. Times are Boston time.
+  // Leave empty when nothing is scheduled. Example:
+  // { date: "2027-05-01", from: "11:00", to: "15:00", place: "Franklin Park", address: "1 Franklin Park Rd, Boston, MA" }
+  truckStops: [],
 
   /*
    * MENU — categories, then items.

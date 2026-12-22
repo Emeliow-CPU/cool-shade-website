@@ -19,6 +19,9 @@ functions in `/api` that run on Vercel.
 | `api/checkout.js` | Prices the cart on the server and starts Stripe Checkout |
 | `api/stripe-webhook.js` | After payment, emails the kitchen ticket and the customer confirmation |
 | `api/form.js` | Catering, wholesale, contact, table request and newsletter forms → email + auto-reply |
+| `api/push.js`, `api/push-send.js` | Phone alerts: sign-ups and sending |
+| `js/pwa.js`, `sw.js`, `manifest.webmanifest`, `icons/` | The installable app: install help, offline copy, alerts, icons |
+| `send-alert.html` | Staff page for sending an alert |
 | `images/` | Optimized WebP photos, logo, Open Graph image |
 
 ## Edit the menu, prices or hours
@@ -56,6 +59,29 @@ they show what would happen and tell the visitor nothing was charged or sent.
 
 Analytics events: `call`, `order_start`, `add_to_cart`, `begin_checkout`, `purchase`,
 `catering_submit`, `generate_lead`, `sign_up`, `directions`, `third_party_order`.
+
+## The app
+
+The site is also an app people add to their home screen, with no app store. It opens to its own
+home screen, which anyone can see at `/#app` (use that address for a QR code).
+
+- **The three big buttons** (Order now, Supper Club, Catering) are set in `site.app` in `js/data.js`.
+  Paste the Clover or GoPrep link there when it's ready. Clover should also replace `site.orderOnline`,
+  which the cart uses.
+- **Food truck stops**: add them to `truckStops` in `js/data.js`. Past stops hide themselves.
+- **Offline**: the menu, hours and info are saved on the phone. Edits show up the next time the
+  phone has a signal; there is no version number to change.
+
+### Phone alerts
+
+Until these are set, the app says alerts are coming soon.
+
+1. In Vercel, open Storage, add **Upstash for Redis** (free tier) and connect it to this project.
+2. Run `npm install && npm run push:keys` once and save the two keys as `VAPID_PUBLIC_KEY` and `VAPID_PRIVATE_KEY`.
+3. Set `VAPID_SUBJECT` (a `mailto:` address) and `PUSH_ADMIN_KEY` (a staff password, 16+ characters), then redeploy.
+4. Staff send alerts at `/send-alert.html`.
+
+On iPhone, alerts work only after the app is added to the home screen (iOS 16.4 or later).
 
 ## Spam protection
 

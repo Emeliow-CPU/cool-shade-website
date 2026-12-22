@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
+Disallow: /send-alert.html
 Sitemap: https://www.coolshaderestaurant.com/sitemap.xml
