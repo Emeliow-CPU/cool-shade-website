@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Cool Shade Restaurant & Catering | Jamaican Food in Boston</title>
 <meta name="claude:search" content="Website for Cool Shade, a Jamaican restaurant and caterer in Boston. Browse the menu, build an online order with a cart, price a catering event, explore packaged frozen meals and contact the restaurant. Deep ocean blues, sun gold accents and large food photography in an island-premium restaurant style.">
 <meta name="description" content="Authentic Jamaican food in Boston, hot, fresh or frozen: the Cool Shade restaurant, catering and food truck at 388 Blue Hill Ave, the Supper Club weekly meal delivery, and Cool Shade Foods frozen ready meals.">
@@ -15,12 +15,14 @@
 <meta property="og:url" content="https://www.coolshaderestaurant.com/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="images/logo-192.png">
-<link rel="apple-touch-icon" href="images/logo-192.png">
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest" crossorigin="use-credentials">
+<meta name="apple-mobile-web-app-title" content="Cool Shade">
+<script>if(matchMedia("(display-mode: standalone)").matches||navigator.standalone)document.documentElement.classList.add("is-app")</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="images/hs-feast.webp" imagesrcset="images/hs-feast-sm.webp 1200w, images/hs-feast.webp 2400w" imagesizes="100vw" fetchpriority="high">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" crossorigin>
+<link rel="preload" as="image" media="(display-mode: browser)" href="images/hs-feast.webp" imagesrcset="images/hs-feast-sm.webp 1200w, images/hs-feast.webp 2400w" imagesizes="100vw" fetchpriority="high">
 <link rel="stylesheet" href="css/styles.css">
 <script type="application/ld+json">
 {
@@ -48,6 +50,7 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="notice" id="notice" hidden></div>
+<div class="offline" id="offline" role="status" hidden>You're offline. Showing the last saved menu and info.</div>
 
 <header class="hdr" id="hdr">
   <div class="hdr-in">
@@ -76,6 +79,45 @@
 </header>
 
 <main id="main">
+
+<!-- ═════════════ APP HOME (what the installed app opens to; also at /#app) ═════════════ -->
+<section class="view app" data-view="app" data-title="Cool Shade App | Order, Supper Club & Catering" hidden>
+  <div class="app-top">
+    <p class="app-status"><span data-open-badge></span></p>
+    <h1>What are you having?</h1>
+  </div>
+  <div class="app-in">
+    <div class="app-main">
+      <a class="app-go order" data-app-link="order"><img src="images/hs-feast-sm.webp" alt=""><span><b>Order now</b><small>Pickup or delivery, hot from the kitchen</small></span></a>
+      <a class="app-go" data-app-link="supperClub"><img src="images/scene-family-dinner.webp" alt=""><span><b>Supper Club</b><small>Fresh dinners weekly</small></span></a>
+      <a class="app-go" data-app-link="catering"><img src="images/catering.webp" alt=""><span><b>Catering</b><small>10 to 300 guests</small></span></a>
+    </div>
+
+    <div class="app-card app-install" id="appInstall" hidden></div>
+
+    <div class="app-sec"><h2>Favorites</h2><a class="link" href="#menu">Full menu →</a></div>
+    <div class="app-favs scroll" id="appFavs"></div>
+
+    <div class="app-specials" id="appSpecials"></div>
+
+    <div class="app-cols">
+      <section class="app-card" id="visit-us">
+        <h2>Hours &amp; location</h2>
+        <p>388 Blue Hill Ave, Boston</p>
+        <details><summary>See all hours</summary><table class="hours" data-hours aria-label="Opening hours"></table></details>
+        <div class="app-btns"><a class="btn ghost sm" href="#" data-maps>Directions</a><a class="btn ghost sm" href="tel:+16178663413" data-track="call">Call us</a></div>
+      </section>
+      <section class="app-card" id="truck">
+        <h2>Food truck</h2>
+        <div id="truckStops"></div>
+      </section>
+    </div>
+
+    <section class="app-card app-alerts" id="alerts" hidden></section>
+    <p class="app-more"><a class="link" href="#foods">Frozen meals</a><a class="link" href="#about">Our story</a><a class="link" href="#contact">Contact &amp; FAQ</a></p>
+  </div>
+</section>
+
 
 <!-- ═════════════ HOME ═════════════ -->
 <section class="view" data-view="home" data-title="Cool Shade Restaurant & Catering | Jamaican Food in Boston">
@@ -216,6 +258,12 @@
       </div>
       <table class="hours" data-hours aria-label="Opening hours"></table>
     </div>
+  </section>
+
+  <section class="band tight get-app">
+    <div class="wrap get-app-in"><img src="/icons/icon-192.png" alt="" width="76" height="76" loading="lazy">
+      <div><h2>Put Cool Shade on your phone</h2><p>Order, check the menu and find the truck in one tap. Free, and no app store needed.</p></div>
+      <a class="btn gold" href="#app" data-track="get_app">Get the app</a></div>
   </section>
 
   <section class="band news">
@@ -535,7 +583,7 @@
 <footer class="ftr">
   <div class="wrap ftr-in">
     <div class="ftr-brand"><img src="images/logo.webp" alt="" width="72" height="72" loading="lazy"><p><b>Cool Shade Restaurant &amp; Catering</b><br>388 Blue Hill Ave, Boston, MA 02121<br><a href="tel:+16178663413" data-track="call">(617) 866-3413</a></p></div>
-    <div><h4>Explore</h4><a href="#menu">Menu &amp; ordering</a><a href="#catering">Catering</a><a href="#supper-club">Supper Club</a><a href="#foods">Cool Shade Foods</a><a href="#about">Our story</a><a href="#contact">Contact &amp; FAQ</a></div>
+    <div><h4>Explore</h4><a href="#menu">Menu &amp; ordering</a><a href="#catering">Catering</a><a href="#supper-club">Supper Club</a><a href="#foods">Cool Shade Foods</a><a href="#about">Our story</a><a href="#contact">Contact &amp; FAQ</a><a href="#app">Get the app</a></div>
     <div><h4>Hours</h4><table class="hours mini" data-hours></table></div>
     <div><h4>Follow</h4><div class="socials" data-socials></div></div>
   </div>
@@ -544,10 +592,11 @@
 
 <!-- Mobile action bar -->
 <nav class="mbar" aria-label="Quick actions">
-  <a href="tel:+16178663413" data-track="call"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1Z"/></svg>Call</a>
+  <a href="#home" class="mbar-home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 11.5h3V21h5.5v-6h3v6H19v-9.5h3z"/></svg>Home</a>
+  <a href="tel:+16178663413" class="mbar-call" data-track="call"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1Z"/></svg>Call</a>
   <a href="#menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v2H4zm0 6h16v2H4zm0 6h10v2H4z"/></svg>Menu</a>
   <a href="#supper-club"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 16H5V10h14v10ZM7 12h5v5H7z"/></svg>Supper Club</a>
-  <button data-open-cart class="mbar-order"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm10 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM5.2 4l.4 2H21l-2.2 8.3a2 2 0 0 1-1.9 1.5H8.4a2 2 0 0 1-2-1.6L4 2H1V0h4.6l.6 4Z" transform="translate(0 1)"/></svg>Order <span class="count" data-cart-count>0</span></button>
+  <button data-open-cart class="mbar-order"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm10 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM5.2 4l.4 2H21l-2.2 8.3a2 2 0 0 1-1.9 1.5H8.4a2 2 0 0 1-2-1.6L4 2H1V0h4.6l.6 4Z" transform="translate(0 1)"/></svg><span class="mbar-lbl">Order</span> <span class="count" data-cart-count>0</span></button>
 </nav>
 
 <!-- Item options dialog -->
@@ -571,5 +620,6 @@
 
 <script src="js/data.js"></script>
 <script src="js/app.js"></script>
+<script src="js/pwa.js"></script>
 </body>
 </html>
